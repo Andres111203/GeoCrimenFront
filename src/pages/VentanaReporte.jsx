@@ -18,14 +18,14 @@ function ReporteModal({ initialData, onClose, onSubmit }) {
 
   useEffect(() => {
     if (initialData) {
-      // Split datetime if it exists
+      
       let date = initialData.date
       let time = ""
 
       if (initialData.date && initialData.date.includes("T")) {
         const [datePart, timePart] = initialData.date.split("T")
         date = datePart
-        time = timePart.substring(0, 5) // Get HH:MM from time part
+        time = timePart.substring(0, 5) 
       }
 
       setReportData({
@@ -116,7 +116,6 @@ const combinedDateTime = reportData.time
       updatedReports = [newReport, ...storedReports]
     }
 
-  //localStorage.setItem("communityReports", JSON.stringify(updatedReports));
 
   alert(initialData ? t("reportUpdated") : t("reportCreated"));
 
@@ -144,12 +143,7 @@ setIsGettingLocation(true)
     const apiKey = "590f7aa7ad8496782ccda3353b3c6e4";
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        //const { latitude, longitude } = position.coords
-        const latitude = 4.081200;
-        const longitude = -76.192800;
-        console.log("Ubicación obtenida:", latitude, longitude);
-        // Attempt to get address from coordinates using Nominatim (OpenStreetMap)
-        //fetch(`https://api.opencagedata.com/geocode/v1/json?q=${latitude}+${longitude}&key=${apiKey}&language=es`)
+        const { latitude, longitude } = position.coords
         fetch(`http://localhost:3000/api/geocoding?lat=${latitude}&lng=${longitude}`)
         .then((response) => response.json())
           .then((data) => {
@@ -354,7 +348,6 @@ setIsGettingLocation(true)
               </div>
 
           <div className="flex space-x-3">
-            {/* Botón para subir imagen */}
             <label className="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-md cursor-pointer">
               <PhotoIcon className="w-5 h-5 text-black" />
               <span className="text-sm text-black">Imagen</span>
@@ -366,7 +359,6 @@ setIsGettingLocation(true)
               />
             </label>
 
-            {/* Botón para subir video */}
             <label className="inline-flex items-center gap-2 bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-md cursor-pointer">
               <VideoCameraIcon className="w-5 h-5 text-black" />
               <span className="text-sm text-black">Video</span>

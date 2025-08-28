@@ -11,7 +11,7 @@ import AccesibilidadButton from './AccesibilidadButton';
 function Register() {
   
   const { t, i18n } = useTranslation();
-  const [step, setStep] = useState(1); // Paso actual del formulario
+  const [step, setStep] = useState(1); 
   const [formData, setFormData] = useState({
     nombre: "",
     apellido: "",
@@ -67,7 +67,7 @@ function Register() {
             <AccesibilidadButton/>
 
     <div className="flex min-h-screen">
-      {/* Imagen a la izquierda */}
+      
       <div className="hidden md:flex md:w-2/5 items-center justify-center p-0">
         <img
           src={imagen2}
@@ -76,13 +76,13 @@ function Register() {
         />
       </div>
 
-      {/* Formulario a la derecha */}
+
       <div className="flex flex-col items-center justify-center w-full md:w-3/5 p-8 bg-white shadow-lg">
         <div className="flex flex-col items-center">
           <img src={imagen1} alt="Logo" className="w-20" />
           <h2 className="text-4xl font-bold mt-2">{t("SignUpText")}</h2>
 
-          {/* Indicador de pasos */}
+          
           <div className="flex mt-4 space-x-2">
             {[1, 2, 3].map((n) => (
               <div

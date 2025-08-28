@@ -23,7 +23,7 @@ export default function Login() {
       return;
     }
     try {
-      const response = await fetch("http://localhost:3000/api/login", { // cambia la URL según tu backend
+      const response = await fetch("http://localhost:3000/api/login", { 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, contrasenia, token: captchaToken }),
